@@ -264,6 +264,7 @@ const cv = $('cv');
 cv.addEventListener('pointerdown', e => { son.go(); const x = e.clientX, y = e.clientY; if (scene === 'fete') { if (now - T0 > 1) fusee(x, y); return; } main = [x, y]; if (G.ouvre) return; if (G.fatigue) { if (pres(x, y, 26)) ouvrir(); } else if (pres(x, y, 34)) fuir(x, y); });
 cv.addEventListener('pointermove', e => { if (scene !== 'salon') return; main = [e.clientX, e.clientY]; });
 for (const v of ['pointerup', 'pointercancel', 'pointerleave']) cv.addEventListener(v, () => { main = null; });
+for (const v of ['pointerup', 'touchend', 'click']) document.addEventListener(v, () => son.go());   // Safari n'autorise le son qu'au relâchement du doigt
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('keydown', e => { if (e.repeat || !['Enter', ' '].includes(e.key)) return; e.preventDefault(); son.go(); if (scene === 'fete') fusee(rnd() * P.W, P.H * (.15 + rnd() * .35)); else if (G.fatigue) ouvrir(); else fuir(...milieu()); });
 
